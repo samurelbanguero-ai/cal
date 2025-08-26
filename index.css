@@ -1,0 +1,104 @@
+/* Estilo global */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #f0f4f8, #dfe9f3);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem 1rem;
+  color: #333;
+}
+
+/* Tarjeta principal */
+.card {
+  border: none;
+  border-radius: 1.5rem;
+  background: #ffffff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  transition: transform 0.25s ease-in-out;
+}
+.card:hover {
+  transform: translateY(-5px);
+}
+
+/* Título */
+.card-title {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #0d6efd;
+  text-align: center;
+}
+
+/* Inputs */
+.form-control,
+.form-select {
+  border-radius: 0.75rem;
+  border: 1px solid #dee2e6;
+  padding: 0.6rem 0.9rem;
+  font-size: 1rem;
+  transition: all 0.2s;
+}
+.form-control:focus,
+.form-select:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+/* Botones */
+.btn {
+  border-radius: 0.75rem;
+  font-weight: 500;
+  padding: 0.65rem;
+  transition: all 0.2s ease-in-out;
+}
+.btn-primary {
+  background: linear-gradient(135deg, #0d6efd, #007bff);
+  border: none;
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #0056b3, #004085);
+}
+.btn-outline-danger {
+  border-width: 2px;
+}
+.btn-outline-danger:hover {
+  background-color: #dc3545;
+  color: white;
+}
+
+/* Resultado */
+#resultado {
+  background: #f8f9fa;
+  border: 2px dashed #0d6efd;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  text-align: center;
+  font-size: 1.3rem;
+  color: #212529;
+  min-height: 2.5rem;
+}
+
+/* Historial */
+#historial {
+  margin-top: 0.5rem;
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+#historial .list-group-item {
+  border: none;
+  border-bottom: 1px solid #e9ecef;
+  padding: 0.6rem 1rem;
+  font-size: 0.95rem;
+  transition: background 0.2s;
+}
+#historial .list-group-item:hover {
+  background: #f1f5ff;
+}
+
+/* Alertas */
+.alert {
+  border-radius: 0.75rem;
+  font-size: 0.95rem;
+  padding: 0.7rem 1rem;
+}
