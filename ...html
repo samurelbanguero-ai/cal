@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+</head>
+<body>
+    <header>
+  <h1>Laboratorio 10: Variables y Operaciones</h1>
+  <nav>
+    <a href="#parte1">Parte 1</a>
+    <a href="#parte2">Parte 2</a>
+    <a href="#parte3">Parte 3</a>
+    <a href="/calculadora.html">Calculadora</a>
+  </nav>
+</header>
+
+<main>
+  <!-- Parte 1 -->
+  <section id="parte1">
+    <h2>Parte 1: Declaración de Variables y Tipos de Datos</h2>
+    <p>Abre la consola del navegador para ver los resultados.</p>
+    <script>
+      console.log("---- Parte 1 ----");
+      let nombre = "Samuel", edad = 19, esEstudiante = true;
+      console.log("Nombre:", nombre, "Edad:", edad, "¿Es estudiante?", esEstudiante);
+      nombre = "Carlos"; edad = 35; esEstudiante = false;
+      console.log("--- Después del cambio ---");
+      console.log("Nombre:", nombre, "Edad:", edad, "¿Es estudiante?", esEstudiante);
+    </script>
+  </section>
+</main>
+<!-- Parte 3-->
+<section id="parte3">
+  <h2>Parte 3: Operadores Lógicos y Strings</h2>
+  <script>
+    console.log("=== Parte 3 ===");
+    let esMayorDeEdad = true, tieneLicencia = false;
+    console.log("¿Puede conducir?", esMayorDeEdad && tieneLicencia);
+    
+    let mensaje = `Hola, tienes ${edad} años y ${(esEstudiante) ? "eres estudiante" : "no eres estudiante"}.`;
+    console.log(mensaje);
+  </script>
+</section>
+
+<section id="parte4">
+  <h2>Parte 4: Cálculo de Azúcar y Producción de Bananas</h2>
+  <script>
+    console.log("---- Parte 4 ----");
+
+    // Variables de entrada (pueden ser modificadas o pedidas por prompt)
+    let cantidadAzucar = 5;     // en kilogramos
+    let pesoBananas = 20;       // en gramos por banana
+
+    // gramos de azúcar
+    let gramosAzucar = cantidadAzucar * 1000;
+    console.log("Gramos de azúcar:", gramosAzucar);
+
+    // azúcar desperdiciada = 10%
+    let azucarDesperdiciada = gramosAzucar * 10 / 100;
+    console.log("Azúcar desperdiciada (10%):", azucarDesperdiciada);
+
+    // azúcar utilizable
+    let azucarUtilizable = gramosAzucar - azucarDesperdiciada;
+    console.log("Azúcar utilizable:", azucarUtilizable);
+
+    // bananas producidas (cada banana usa 'pesoBananas' g de azúcar)
+    let bananasProducidas = azucarUtilizable / pesoBananas;
+    console.log("Bananas producidas (estimadas):", bananasProducidas);
+    console.log(10 > 5);
+
+  </script>
+</section>
+<section id="Ej3">
+  <h2>Ejercicio 3: Evaluación de descuentos</h2>
+
+  <form id="formDescuento">
+    <label>Ingrese el monto total de la compra:</label><br>
+    <input type="number" id="monto" required>
+    <button type="submit">Calcular descuento</button>
+  </form>
+
+  <p id="resultadoDescuento"></p>
+
+  <script>
+    document.getElementById("formDescuento").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      let monto = parseFloat(document.getElementById("monto").value);
+      let resultado = document.getElementById("resultadoDescuento");
+
+      if (monto > 100) {
+        let total = monto * 0.9;
+        resultado.textContent = "Monto con 10% de descuento: $" + total.toFixed(2);
+      } else {
+        resultado.textContent = "No hay descuento: $" + monto.toFixed(2);
+      }
+    });
+  </script>
+</section>
+
+<section id="ej2">
+  <h2>Ejercicio 2: Número Par o Impar</h2>
+
+  <form id="formParImpar">
+    <label>Ingrese un número:</label><br>
+    <input type="number" id="numero" required>
+    <button type="submit">Verificar</button>
+  </form>
+
+  <p id="resultadoParImpar"></p>
+
+  <script>
+    // Se busca el formulario en la página usando su ID "formParImpar"
+    // Esto devuelve un objeto que representa el formulario HTML
+    document.getElementById("formParImpar")
+      // Al formulario se le dice: "Escuchá el evento llamado 'submit'"
+      // El evento 'submit' ocurre cuando el usuario envía el formulario
+      // Para escuchar ese evento se usa el método llamado addEventListener, que 'pone atención' a ese evento.
+      .addEventListener("submit", function (e) {
+
+        // Cuando el formulario es enviado, se ejecuta esta función que recibe un objeto 'e' (evento)
+        // Con e.preventDefault() detenemos el comportamiento habitual del formulario (recargar la página)
+        e.preventDefault();
+
+        // Se obtiene el número que escribió el usuario en el campo con ID "numero"
+        // Se accede al valor ingresado y se convierte en número para poder trabajar con él.
+        let numero = parseInt(document.getElementById("numero").value);
+
+        // Se busca el elemento donde se mostrará si el número es par o impar.
+        let resultado = document.getElementById("resultadoParImpar");
+
+        // Si el número dividido entre 2 da resto 0, es par
+        if (numero % 2 === 0) {
+          resultado.textContent = "El número es par";
+          // Mostrar en consola
+          console.log("El número es par");
+        } else {
+          // Si no, entonces es impar
+          resultado.textContent = "El número es impar";
+          // Mostrar en consola
+          console.log("El número es impar");
+        }
+
+        console.log(resultado);
+        // (Aquí va la lógica para mostrar el resultado, usando resultado.textContent o resultado.innerText)
+      });
+      for (let i = 0; i < 5; i++) { console.log(i); }
+      let i = 1; while (i <= 3) { console.log(i); i++; }
+  </script>
+</section>
+
+
+
+</body>
+</html>

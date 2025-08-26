@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //probando comentario se colocan usando dos barras al inicio
+        // las variables son contadores de interacion y se definen usando la palabra let
+        let nombre= "juan";
+        let edad = 19;
+        //Valores de verdad (boleano)
+        let estudiantes = true; // vida real = si
+        let tieneTrabajo = false; //vida real = no
+
+        // Definir constantes
+        const PI = 3.14159; // valor que no cambia
+        const GRAVEDAD = 9.81; // aceleracion de la gravedad
+
+        //= Operador de asignacion
+        // == , === operadores de comparacion (permiten comparar si dos valores son iguales)
+
+        // Operadores aritmeticos: suma(+), resta(-), multipliccion*, division(/), modulo
+        let suma = 5 + 3;
+        let resta = 10 -4;
+        let multipliacion = 2 * 3;
+        let division = 12/4;
+        let modulo = 10 % 3; // resul 1
+
+        //
+        //
+        //
+       // let resultado = 7 + 3 * 4; // / *(3*4) = 19
+
+        // 
+        //Calcular la cantidad de azúcar en gramos
+        //gramosAzucar = cantidadAzucar * 1000
+        //Calcular la cantidad de azúcar que se desperdicia 
+        //azucarDesperdiciada = gramosAzucar * 10 / 100	
+        //Calcular la cantidad de azucarutilizable
+        //azucarUtilizable = gramosAzucar - azucarDesperdiciada
+        //Calcular la cantidad de bananas que se producen
+        //bananasProducidas = azucarUtilizable / pesoBananas
+
+        function calcularBananasProducidas(azucarKg, desperdicioPorcentaje, pesoBananaGr) {
+        const azucarGramos = azucarKg * 1000;
+        const azucarDesperdiciada= azucarGramos * (10 / 100);
+        const azucarUtil= azucarGramos - azucarDesperdiciada;
+        const cantidadBananas = Math.floor(azucarUtil / pesoBananaGr);
+        return cantidadBananas;
+    }
+
+    // Parámetros del problema
+    let azucarDisponibleKg = 2;
+    let porcentajeDesperdicio = 10;
+    let pesoDeUnaBananaGr = 10;
+
+    // Cálculo
+    const resultado = calcularBananasProducidas(azucarDisponibleKg, porcentajeDesperdicio, pesoDeUnaBananaGr);
+
+    console.log("Se pueden producir"+ resultado + " bananas de azúcar." );
+
+    let horasLaboradas = 30;
+        let valorHora = 20000;
+
+        let salario = 0;
+        let horasExtras = 0;
+        let valorAdicional = 0;
+        let valorHoraExtra = 0;
+
+        if (horasLaboradas <= 40) {
+            salario = horasLaboradas * valorHora;
+        } else {
+            horasExtras = horasLaboradas - 40;
+            valorAdicional = valorHora * 25 / 100;
+            valorHoraExtra = valorHora + valorAdicional;
+            salario = (40 * valorHora) + (horasExtras * valorHoraExtra);
+        }
+
+        console.log("El salario es: " + salario + " pesos");
+
+    </script>
+    
+</body>
+</html>
